@@ -1,0 +1,283 @@
+@font-face{font-family:Fraunces;src:url(./fraunces.woff2);font-display:swap}
+@font-face{font-family:Archivo;src:url(./archivo.woff2);font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#302216;--cream:#fcf6e8;--rust:#974223;--rule:1px solid #30221655}
+body{margin:auto;width:min(92%,1650px);background:var(--cream);color:var(--ink);font:clamp(1rem,1.27vw,1.3rem)/1.52 Archivo,Arial,sans-serif}
+[hidden]{display:none!important}
+a,button,input,select{color:inherit;font:inherit}
+a{text-decoration:none}
+button{border:none;background:none;cursor:pointer;padding:0;min-height:44px}
+a:focus-visible,button:focus-visible{outline:3px solid #126883;outline-offset:3px}
+a:hover,button:hover{color:var(--rust)}
+header,footer,.pair,nav,.strip,.tabs,.brand,.line,.adjust{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{padding:clamp(16px,1.5vw,25px) 0}
+.brand{font:600 clamp(1.55rem,2.4vw,2.75rem) Fraunces,serif;letter-spacing:-.055em;gap:.45em}
+.brand i{width:1.55em;height:.85em;background:var(--rust);border-radius:2em 2em 0 0;border-bottom:.12em solid var(--cream);box-shadow:0 .075em var(--rust)}
+nav{gap:2.4em;font-size:.94em}
+.pill{background:var(--rust);color:var(--cream);border-radius:4em;padding:.68em 1.4em;font-weight:550}
+.pill:hover{background:var(--ink);color:var(--cream)}
+button:disabled{opacity:.5;cursor:default}
+.hero,.bake,.split{display:grid;align-items:center;grid-template-columns:38% 62%;border-top:1px solid var(--ink)}
+img{display:block;width:100%;height:auto;object-fit:cover}
+.hero img{height:100%;min-height:39vw;max-height:730px}
+.intro{padding:3vw 2.2vw 3vw 0}
+h1,h2,h3{font:480 1em/1 Fraunces,Georgia,serif;letter-spacing:-.055em;margin:0;text-wrap:balance}
+h1{font-size:min(7.23vw,129px);letter-spacing:-.072em;line-height:.96}
+em{font-style:normal;color:var(--rust)}
+p{max-width:37ch;margin:1.35em 0}
+.intro p{max-width:30ch;font-size:1.1em}
+.line{display:inline-flex;font-weight:550;border-bottom:1.5px solid;padding:.4em 0;gap:1.5em}
+.line span{font-size:1.32em;color:var(--rust)}
+.strip{border-block:1px solid;padding:1.25em 0;gap:1em}
+.strip a:last-child{text-align:right}
+.bake,.split{grid-template-columns:50% 43%;justify-content:space-between;padding:6vw 0}
+.bake{border-top:none}
+.bake img{aspect-ratio:1.57}
+small{display:block;font:600 .75em Archivo;letter-spacing:.13em;text-transform:uppercase;color:var(--rust)}
+h2{font-size:clamp(2.5rem,5.25vw,6rem);margin-top:.32em}
+strong{font-weight:550}
+#pastry{display:block;padding-top:.85em;border-top:var(--rule);max-width:32ch}
+.out,.sold{color:var(--rust)}
+.split{grid-template-columns:43% 51%;align-items:start}
+.tabs{gap:1.4em;justify-content:start;border-bottom:var(--rule)}
+.tabs button{border-bottom:3px solid transparent}
+.tabs [aria-pressed=true]{border-color:var(--rust);color:var(--rust);font-weight:600}
+#items article{padding:1.3em 0;border-bottom:var(--rule)}
+h3,.price{font-size:1.42em;font-family:Fraunces;letter-spacing:-.035em}
+.price{font-size:1.18em;white-space:nowrap}
+#items p,.visit p{margin:.5em 0 0;max-width:45ch}
+.sold{font-size:.92em;font-weight:600}
+.visit h3:not(:first-child){margin-top:1.3em}
+.visit .pair{margin-top:.5em;border-bottom:var(--rule);padding-bottom:.3em}
+footer{padding:1.8em 0;border-top:1px solid;font-size:.82em}
+footer a{text-decoration:underline;text-underline-offset:4px;flex-shrink:0}
+dialog{background:var(--cream);color:var(--ink);width:min(94%,560px);border:0;padding:24px 32px 32px;max-height:92dvh;font-size:1rem}
+body:has(dialog[open]){overflow:hidden}
+dialog::backdrop{background:#21100699}
+dialog h2,#staff h2{font-size:2.5rem}
+#close{font-size:2em;min-width:42px}
+.fields{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+.fields label{min-width:0}
+select,input{display:block;padding:9px 5px;width:100%;min-width:0;background:#fffaf0;border:var(--rule);min-height:44px;border-radius:4px}
+#staff{max-width:720px;margin:3vw auto 7vw}
+#staff h1{font-size:clamp(3rem,7vw,5rem);margin:.35em 0}
+#staff h2{margin-top:1.3em}
+#staff .pair,#tickets .pair{border-top:var(--rule);padding:.6em 0}
+.adjust button,#stock button,#tickets button{border:1px solid;border-radius:42px;min-width:44px;padding:.3em .68em}
+#stock [aria-pressed=true]{color:var(--cream);background:var(--rust)}
+#confirm{margin-top:1.1em}
+@media(min-width:1800px){.hero img{min-height:660px}}
+@media(max-width:850px){
+body{width:91%}
+.hero,.bake,.split{grid-template-columns:100%;gap:24px;padding:38px 0}
+.hero{padding:0 0 25px;gap:0}
+.hero img{grid-row:1;min-height:0;height:auto;aspect-ratio:1.45}
+.intro{padding:24px 0 0}
+h1{font-size:clamp(3rem,10vw,5.2rem)}
+h1 br{display:none}
+
+.intro p,p{max-width:46ch;margin:.8em 0;font-size:1.01em}
+.intro p{margin-bottom:.5em}
+header nav>a{display:none}
+.strip,footer{align-items:start;flex-direction:column;gap:.55em;font-size:.91em}
+.strip a:last-child{text-align:left}
+.strip a{padding:.24em 0}
+nav .pill{font-size:.93em;padding:.6em 1em}
+.brand{font-size:clamp(1.18rem,5.8vw,2rem);gap:.29em}
+header{gap:0}
+h2{font-size:clamp(2.55rem,10vw,4.2rem)}
+.tabs{gap:1.2em}
+dialog{padding:14px 18px 22px}
+.adjust{gap:.7em}
+}
+@media(max-width:390px){.fields{grid-template-columns:1fr 1fr}nav .pill{font-size:.84em;padding:.5em .74em}.brand{font-size:5.7vw}.pair{gap:.5em}.tabs{gap:.82em;font-size:.94em}#staff .pair{font-size:.91em}.adjust{gap:.45em}}
+
+/* Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo) Archivo-Italic[wdth,wght].ttf: Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+
+/* Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces) Fraunces-Italic[SOFT,WONK,opsz,wght].ttf: Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */

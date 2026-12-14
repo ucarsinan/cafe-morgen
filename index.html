@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de" data-mode="preview"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Morgen · Frühstück, Kaffee &amp; Zeit</title><link rel="stylesheet" href="./cafe.css">
+<script defer src="./cafe.js"></script></head><body>
+<header><a class="brand" href="./" aria-label="Café Morgen, Startseite"><i></i>Café Morgen</a>
+<nav><a href="#karte">Speisekarte</a><a href="#besuch">Dein Besuch</a><button class="pill" data-book>Tisch reservieren</button></nav></header>
+<main id="guest">
+<section class="hero">
+<div class="intro"><h1>Bleib doch <br><em>noch.</em></h1>
+<p>Am Fenster ist eine lange Bank. Da wird aus einem schnellen Kaffee schon mal ein ganzer Vormittag.</p>
+<a class="line" href="#karte">Zur Speisekarte <span>↓</span></a></div>
+<img src="./raum.png" width="1536" height="1024" alt="Blick von der Tür über den Tresen zur gepolsterten Fensterbank mit Kissen, Decke und Zeitung. Die rote Sonne aus dem Logo steht an der Wand."></section>
+<div class="strip"><a href="#besuch" id="hours">Öffnungszeiten ↓</a><a id="walk" href="#besuch" aria-live="polite">Spontan vorbeikommen ↓</a></div>
+<section class="bake"><img src="./mohn.jpg" width="1536" height="1024" alt="Eine Mohnschnecke mit Zitronenguss auf dem Backblech" loading="lazy">
+<div><small>Aus dem Ofen</small><h2>Mohn &amp; <em>Zitrone.</em></h2>
+<p>Der Mohn kommt in den Hefeteig. Der Zitronenguss auf die noch warme Schnecke.</p>
+<strong id="pastry" role="status">Mohnschnecke</strong></div></section>
+<section id="karte" class="split"><div><small>Am Tresen bestellen</small><h2>Speisekarte</h2>
+<p>Such dir schon mal einen Platz aus. Wenn du so weit bist, bestellst du vorn bei uns. Wir bringen dir das Frühstück an den Tisch.</p></div>
+<div><div class="tabs" role="group" aria-label="Speisekarte"><button aria-pressed="true">Frühstück</button><button aria-pressed="false">Kaffee &amp; Tee</button><button aria-pressed="false">Süßes</button></div>
+<div id="items" aria-live="polite"></div></div></section>
+<section id="besuch" class="split"><div><small>Dein Besuch</small><h2>Komm gern<br><em>einfach vorbei.</em></h2>
+<p>Einige Tische drinnen und alle Plätze draußen bleiben für spontane Besuche frei. Bücher und Spiele findest du im Regal, für Kinder gibt’s eine eigene Ecke.</p>
+<button class="pill" data-book>Tisch reservieren</button></div>
+<div class="visit"><h3>Wann wir da sind</h3><div class="pair">Montag bis Freitag <span>8 – 18 Uhr</span></div><div class="pair">Samstag &amp; Sonntag <span>9 – 17 Uhr</span></div>
+<h3>Wo du uns findest</h3><p>Morgenplatz 3, Beispielstadt<br>Auf der Seite mit den großen Linden, direkt am Durchgang zum Garten.</p>
+<h3>Platz für dich</h3><p id="free" aria-live="polite"></p><p>Drinnen kannst du für bis zu zwei Stunden reservieren. Wenn du länger bleiben magst, schau, ob am Tresen oder im Garten noch ein Platz frei ist.</p></div></section>
+</main>
+<main id="staff" hidden><small>Café Morgen · Nur in diesem Browserprofil</small><h1>Am Tresen</h1>
+<a class="line" href="./#karte" target="_blank" rel="noopener">Gästeansicht öffnen ↗</a>
+<h2>Freie Tische</h2><p>Für spontane Gäste. Nach zehn Minuten ohne Bestätigung verschwindet die Meldung.</p>
+<div id="counts"></div><button class="pill" id="confirm">Stand bestätigen</button><p id="feedback" role="status"></p>
+<h2>Heute auf der Karte</h2><p>Tippe auf den Status, um ihn zu ändern. Morgen beginnt die Karte wieder mit allen Angeboten.</p><div id="stock"></div></main>
+<footer><span>Demo · Nur in diesem Browserprofil · Fiktives Café mit Beispielpreisen und Beispieladresse · Beide Bilder sind KI-generiert.</span><a id="back" href="#tresen">Zum Probetresen ↗</a></footer>
+<dialog aria-labelledby="bookTitle"><div class="pair"><small>Demo · Nur in diesem Browserprofil · Keine echte Buchung</small><button aria-label="Schließen" id="close">×</button></div>
+<h2 id="bookTitle">Dein Tisch</h2><p>Wir suchen einen passenden Tisch drinnen für dich aus.</p>
+<form><div class="fields"><label>Datum<input required type="date" name="day"></label><label>Personen<select name="party"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label>Dauer<select name="duration"><option value="30">30 Min.</option><option value="60">1 Std.</option><option value="90" selected>1½ Std.</option><option value="120">2 Std.</option></select></label>
+<label>Beginn<select name="start" required></select></label></div>
+<p id="time" aria-live="polite"></p><button class="pill" id="submit">Jetzt zur Probe reservieren</button></form>
+<p id="result" role="status"></p><div id="tickets"></div></dialog>
+</body></html>
